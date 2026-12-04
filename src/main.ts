@@ -7,6 +7,9 @@ import { drawGame } from './ui/renderer';
 import type { RenderState } from './ui/renderer';
 import { MovementController, directionFromKey, directionFromTap } from './ui/movement';
 import { computeLayout } from './ui/renderer';
+import { getLevel } from './core/score';
+import { computeScore, createTimer } from './core/score';
+import { pathToEnd } from './core/gates';
 
 const app = document.getElementById('app')!;
 app.innerHTML = `
@@ -21,23 +24,31 @@ const ctx = canvas.getContext('2d')!;
 
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-const testIds = ['parse-input', 'validate-maze', 'gate-binding', 'scoring'];
+const level = getLevel(0);
+const testIds = ['parse-input', 'validate-maze', 'gate-binding', 'scoring'].slice(0, level.gateCount);
 const tests: TestAdapter[] = testIds.map((name, i) => ({
   name,
   run: () => Math.random() > 0.35 || i < 2,
 }));
 
-const maze = generateMaze({ width: 12, height: 12, seed: 42 });
-const gates = assignGates(maze, testIds, 42);
+const maze = generateMaze({ width: level.width, height: level.height, seed: level.seed });
+const gates = assignGates(maze, testIds, level.seed);
+const timer = createTimer();
+let moves = 0;
+let won = false;
 
 const ctl = new MovementController(maze.start, reducedMotion);
 
 const state: RenderState = {
   maze, gates, results: {}, player: maze.start, testIds, reducedMotion,
+  levelName: level.name, timeMs: 0, score: 0, won: false,
 };
 
 function render() {
   state.player = ctl.player;
+  state.timeMs = timer.elapsed(performance.now());
+  state.score = currentScore();
+  state.won = won;
   state.playerAnim = ctl.anim ? { from: ctl.anim.from, to: ctl.anim.to, t: ctl.anim.t } : undefined;
   drawGame(ctx, state, canvas.width, canvas.height);
 }
@@ -53,7 +64,25 @@ function loop(now: number) {
 requestAnimationFrame(loop);
 
 function doMove(dir: Parameters<typeof ctl.move>[3]) {
-  if (ctl.move(maze, gates, state.results, dir)) render();
+  if (ctl.move(maze, gates, state.results, dir)) {
+    moves++;
+    if (!timer.running && moves === 1) timer.start(performance.now());
+    checkWin();
+    render();
+  }
+}
+
+function checkWin() {
+  if (!won && ctl.player.x === maze.end.x && ctl.player.y === maze.end.y && pathToEnd(maze, gates, state.results)) {
+    won = true;
+    timer.stop(performance.now());
+    status.textContent = `You win! Score ${currentScore()}`;
+  }
+}
+
+function currentScore() {
+  const passed = testIds.filter((id) => state.results[id]).length;
+  return computeScore({ moves, timeMs: timer.elapsed(performance.now()), passRate: testIds.length ? passed / testIds.length : 1, won, parTimeMs: level.parTimeMs });
 }
 
 window.addEventListener('keydown', (e) => {
@@ -86,6 +115,7 @@ async function run() {
   render();
   const passed = testIds.filter((id) => results[id]).length;
   status.textContent = `Tests: ${passed}/${testIds.length} passing`;
+  checkWin();
 }
 
 render();

@@ -4,6 +4,7 @@
 import type { Maze, Point } from '../core/maze';
 import type { Gate, TestResults } from '../core/gates';
 import { passRate } from '../core/runner';
+import { formatTime } from '../core/score';
 
 export interface RenderState {
   maze: Maze;
@@ -15,6 +16,11 @@ export interface RenderState {
   playerAnim?: { from: Point; to: Point; t: number };
   reducedMotion?: boolean;
   theme?: Theme;
+  /** Optional level/timer/score HUD extras */
+  levelName?: string;
+  timeMs?: number;
+  score?: number;
+  won?: boolean;
 }
 
 export interface Theme {
@@ -166,7 +172,11 @@ export function drawGame(ctx: Ctx2D, state: RenderState, width: number, height: 
   ctx.font = `${Math.max(12, Math.floor(l.hudHeight * 0.32))}px system-ui, sans-serif`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`Tests ${passed}/${state.testIds.length}  (${Math.round(rate * 100)}%)`, 12, l.hudHeight / 2);
+  const left = `Tests ${passed}/${state.testIds.length}  (${Math.round(rate * 100)}%)`;
+  ctx.fillText(left, 12, l.hudHeight / 2);
+  ctx.textAlign = 'center';
+  const mid = [state.levelName, state.timeMs !== undefined ? formatTime(state.timeMs) : null, state.score !== undefined ? `Score ${state.score}` : null].filter(Boolean).join('   ');
+  if (mid) ctx.fillText(mid, width / 2, l.hudHeight / 2);
   ctx.textAlign = 'right';
-  ctx.fillText('TestMaze', width - 12, l.hudHeight / 2);
+  ctx.fillText(state.won ? 'WIN' : 'TestMaze', width - 12, l.hudHeight / 2);
 }
