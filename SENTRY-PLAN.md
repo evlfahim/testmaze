@@ -29,7 +29,7 @@ Core lives in src/core (maze generation, gate rules, movement, scoring) with zer
 
 ## Steps
 - [x] 1. Set up project: npm init, install typescript/vite/vitest, add tsconfig and vitest config; verify with `npm test`
-- [ ] 2. Add core maze model and seeded generator in src/core; verify with `npx vitest run src/core/maze.test.ts`
+- [x] 2. Add core maze model and seeded generator in src/core; verify with `npx vitest run src/core/maze.test.ts`
 - [ ] 3. Add gate/test-binding model: corridors reference test ids; verify with `npx vitest run src/core/gates.test.ts`
 - [ ] 4. Implement in-browser test runner adapter and gate state machine (fail=blocked, pass=open); verify with `npx vitest run src/core/runner.test.ts`
 - [ ] 5. Build canvas renderer for maze, gates, player, and HUD; verify with `npm run build` and a headless smoke check
