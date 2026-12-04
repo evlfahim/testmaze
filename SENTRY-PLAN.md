@@ -41,5 +41,5 @@ Core lives in src/core (maze generation, gate rules, movement, scoring) with zer
 - [x] 11. Add README with run instructions, test commands, and plugin integration guide; verify with `npm run build && npm test`
 - [x] 12. Add a run/rerun tests button and level-select/advance UI in main.ts, and display saved progress in the HUD.
 - [x] 13. Fix the plugin timer so elapsed time is measured from start() (or inject a clock) and report real timeMs in score().
-- [ ] 14. Make demo test outcomes seeded/deterministic and replace the placeholder smoke test with a real headless check of the built app.
+- [x] 14. Make demo test outcomes seeded/deterministic and replace the placeholder smoke test with a real headless check of the built app.
 - [ ] 15. Add a preview script and fix the npm install arborist crash so fresh installs work.

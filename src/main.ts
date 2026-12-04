@@ -1,5 +1,5 @@
 // TestMaze entry point.
-import { generateMaze } from './core/maze';
+import { generateMaze, createRng } from './core/maze';
 import { assignGates } from './core/gates';
 import { runTests } from './core/runner';
 import type { TestAdapter } from './core/runner';
@@ -182,9 +182,12 @@ function setupLevel(index: number) {
   levelIndex = index;
   level = selectLevel(index, progress);
   testIds = ['parse-input', 'validate-maze', 'gate-binding', 'scoring', 'movement', 'render'].slice(0, level.gateCount);
+  // Deterministic demo outcomes: seeded per level, stable across reruns.
+  const rng = createRng(level.seed * 7919 + 13);
+  const outcomes = testIds.map((_, i) => (i < 2 ? true : rng() > 0.35));
   tests = testIds.map((name, i) => ({
     name,
-    run: () => Math.random() > 0.35 || i < 2,
+    run: () => outcomes[i],
   }));
   maze = generateMaze({ width: level.width, height: level.height, seed: level.seed });
   gates = assignGates(maze, testIds, level.seed);
