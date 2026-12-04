@@ -1,0 +1,18 @@
+{
+  "name": "testmaze",
+  "version": "0.1.0",
+  "description": "A browser maze where every corridor is a test: failing tests block the path, passing tests open it.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.4",
+    "vitest": "^4.0.18"
+  }
+}

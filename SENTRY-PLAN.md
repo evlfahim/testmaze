@@ -28,7 +28,7 @@ TypeScript + Vite + Vitest (local, no paid services); canvas rendering; plain we
 Core lives in src/core (maze generation, gate rules, movement, scoring) with zero DOM imports; UI in src/ui consumes it. Expose a plugin entry (e.g. src/plugin.ts) exporting createGame({ tests, seed, theme }) and a test adapter interface ({ name, run(): Promise<boolean> | boolean }); wrap as an npm package or browser extension/VS Code-style extension by importing the same core and injecting custom tests/levels.
 
 ## Steps
-- [ ] 1. Set up project: npm init, install typescript/vite/vitest, add tsconfig and vitest config; verify with `npm test`
+- [x] 1. Set up project: npm init, install typescript/vite/vitest, add tsconfig and vitest config; verify with `npm test`
 - [ ] 2. Add core maze model and seeded generator in src/core; verify with `npx vitest run src/core/maze.test.ts`
 - [ ] 3. Add gate/test-binding model: corridors reference test ids; verify with `npx vitest run src/core/gates.test.ts`
 - [ ] 4. Implement in-browser test runner adapter and gate state machine (fail=blocked, pass=open); verify with `npx vitest run src/core/runner.test.ts`
