@@ -29,6 +29,8 @@ export interface GameOptions {
   maze?: Maze;
   /** Delay per test in ms when running (default 0). */
   delayMs?: number;
+  /** Clock used for the timer (defaults to Date.now). Inject for deterministic tests. */
+  clock?: () => number;
 }
 
 export interface Game {
@@ -61,7 +63,7 @@ export function createGame(options: GameOptions = {}): Game {
   const testIds = tests.map((t) => t.name);
   const gates = options.gates ?? assignGates(maze, testIds, seed);
   const theme: Theme = { ...defaultTheme, ...(options.theme ?? {}) };
-  const timer = createTimer();
+  const timer = createTimer(options.clock);
 
   const state = {
     results: {} as TestResults,
@@ -83,7 +85,7 @@ export function createGame(options: GameOptions = {}): Game {
     async run() {
       const { results } = await runTests(tests, { delayMs: options.delayMs ?? 0 });
       state.results = results;
-      if (!timer.running && state.moves === 0) timer.start(0);
+      if (!timer.running && state.moves === 0) timer.start();
       return results;
     },
     move(dir) {
@@ -91,10 +93,10 @@ export function createGame(options: GameOptions = {}): Game {
       if (!next) return false;
       state.player = next;
       state.moves++;
-      if (!timer.running && state.moves === 1) timer.start(0);
+      if (!timer.running && state.moves === 1) timer.start();
       if (next.x === maze.end.x && next.y === maze.end.y && pathToEnd(maze, gates, state.results)) {
         state.won = true;
-        timer.stop(0);
+        timer.stop();
       }
       return true;
     },
@@ -103,7 +105,7 @@ export function createGame(options: GameOptions = {}): Game {
       const passRate = testIds.length ? passed / testIds.length : 1;
       return computeScore({
         moves: state.moves,
-        timeMs: timer.elapsed(0),
+        timeMs: timer.elapsed(),
         passRate,
         won: state.won,
         parTimeMs: level.parTimeMs,

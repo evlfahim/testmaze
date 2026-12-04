@@ -49,33 +49,39 @@ export function computeScore({ moves, timeMs, passRate, won, parTimeMs }: ScoreI
 }
 
 export interface Timer {
-  start(now: number): void;
-  elapsed(now: number): number;
-  stop(now: number): number;
+  start(now?: number): void;
+  elapsed(now?: number): number;
+  stop(now?: number): number;
   reset(): void;
   running: boolean;
 }
 
-export function createTimer(): Timer {
+/**
+ * Timer that measures from start(). Pass a clock (e.g. () => performance.now())
+ * to control the time source; otherwise Date.now() is used. Explicit `now`
+ * arguments still override the clock for deterministic tests.
+ */
+export function createTimer(clock: () => number = () => Date.now()): Timer {
   let startAt: number | null = null;
   let stoppedAt: number | null = null;
+  const now = (explicit?: number) => explicit ?? clock();
   return {
     running: false,
-    start(now: number) {
-      startAt = now;
+    start(explicit?: number) {
+      startAt = now(explicit);
       stoppedAt = null;
       this.running = true;
     },
-    elapsed(now: number) {
+    elapsed(explicit?: number) {
       if (startAt === null) return 0;
-      const end = stoppedAt ?? now;
+      const end = stoppedAt ?? now(explicit);
       return Math.max(0, end - startAt);
     },
-    stop(now: number) {
+    stop(explicit?: number) {
       if (startAt === null) return 0;
-      stoppedAt = now;
+      stoppedAt = now(explicit);
       this.running = false;
-      return this.elapsed(now);
+      return this.elapsed();
     },
     reset() {
       startAt = null;
