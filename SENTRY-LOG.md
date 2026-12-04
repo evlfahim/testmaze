@@ -2,3 +2,4 @@
 - 2026-12-04 07:05 Step 2 done: src/core/maze.ts (Point/Direction/Maze types, mulberry32 seeded RNG, recursive-backtracker generator, inBounds/neighbor/reachableCells helpers). Verified: npx vitest run src/core/maze.test.ts (7 tests pass).
 - 2026-12-04 07:02 Step 2 done: Added DOM-free core maze model and seeded generator in src/core/maze.ts (mulberry32 RNG, recursive backtracker, connectivity helpers). Verified with npx vitest run src/core/maze.test.ts — 7 tests pass.
 - 2026-12-04 Step 3 done: src/core/gates.ts (Gate model, corridor enumeration, seeded gate assignment, gate-aware openness/reachability/pathToEnd). Verified: npx vitest run src/core/gates.test.ts — 8 tests pass.
+- 2026-12-04 07:03 Step 3 done: Added src/core/gates.ts: Gate model binding test ids to corridors, seeded deterministic assignment, gate-aware corridor openness, reachability and pathToEnd. Verified with npx vitest run src/core/gates.test.ts (8 tests pass).
