@@ -33,7 +33,7 @@ Core lives in src/core (maze generation, gate rules, movement, scoring) with zer
 - [x] 3. Add gate/test-binding model: corridors reference test ids; verify with `npx vitest run src/core/gates.test.ts`
 - [x] 4. Implement in-browser test runner adapter and gate state machine (fail=blocked, pass=open); verify with `npx vitest run src/core/runner.test.ts`
 - [x] 5. Build canvas renderer for maze, gates, player, and HUD; verify with `npm run build` and a headless smoke check
-- [ ] 6. Add keyboard/touch movement and cell-to-cell animation; verify with `npx vitest run src/ui/movement.test.ts`
+- [x] 6. Add keyboard/touch movement and cell-to-cell animation; verify with `npx vitest run src/ui/movement.test.ts`
 - [ ] 7. Add levels, scoring, timer, and pass-rate HUD; verify with `npx vitest run src/core/score.test.ts`
 - [ ] 8. Add seeded level selection and localStorage progress; verify with `npx vitest run src/core/levels.test.ts`
 - [ ] 9. Add plugin API (createGame, test adapter, custom gates/themes/levels); verify with `npx vitest run src/plugin.test.ts`
