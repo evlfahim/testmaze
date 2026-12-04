@@ -1,5 +1,6 @@
 // Gate/test-binding model. DOM-free.
-import { Maze, Point, Direction, opposite, delta, inBounds } from './maze';
+import type { Maze, Point, Direction } from './maze';
+import { opposite, delta, inBounds } from './maze';
 
 export interface Gate {
   /** Unique gate id (e.g. "gate-0") */

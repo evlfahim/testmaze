@@ -1,5 +1,5 @@
 // In-browser test runner adapter and gate state machine. DOM-free.
-import { TestResults } from './gates';
+import type { TestResults } from './gates';
 
 /** Adapter interface for running a single test. */
 export interface TestAdapter {
