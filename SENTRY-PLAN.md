@@ -38,4 +38,4 @@ Core lives in src/core (maze generation, gate rules, movement, scoring) with zer
 - [x] 8. Add seeded level selection and localStorage progress; verify with `npx vitest run src/core/levels.test.ts`
 - [x] 9. Add plugin API (createGame, test adapter, custom gates/themes/levels); verify with `npx vitest run src/plugin.test.ts`
 - [x] 10. Add accessibility pass: ARIA labels, keyboard-only mode, reduced-motion; verify with `npx vitest run src/ui/a11y.test.ts`
-- [ ] 11. Add README with run instructions, test commands, and plugin integration guide; verify with `npm run build && npm test`
+- [x] 11. Add README with run instructions, test commands, and plugin integration guide; verify with `npm run build && npm test`
