@@ -10,6 +10,13 @@
     canvas { width: 100%; height: auto; border-radius: 8px; display: block; }
     #tm-status { text-align: center; color: #94a3b8; }
     .tm-hint { text-align: center; color: #64748b; font-size: 0.85rem; }
+    .tm-controls { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .tm-controls button, .tm-controls select { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; padding: 8px 12px; font-size: 0.95rem; cursor: pointer; }
+    .tm-controls button:hover:not(:disabled) { background: #334155; }
+    .tm-controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .tm-controls button:focus-visible, .tm-controls select:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+    .tm-level { display: flex; gap: 6px; align-items: center; color: #94a3b8; font-size: 0.9rem; }
+    .tm-progress { text-align: center; color: #64748b; font-size: 0.8rem; margin: 6px 0 0; }
     canvas:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
   </style>
 </head>
