@@ -7,7 +7,8 @@ import { drawGame } from './ui/renderer';
 import type { RenderState } from './ui/renderer';
 import { MovementController, directionFromKey, directionFromTap } from './ui/movement';
 import { computeLayout } from './ui/renderer';
-import { getLevel } from './core/score';
+
+import { loadProgress, saveProgress, selectLevel, recordResult } from './core/levels';
 import { computeScore, createTimer } from './core/score';
 import { pathToEnd } from './core/gates';
 
@@ -24,7 +25,8 @@ const ctx = canvas.getContext('2d')!;
 
 const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-const level = getLevel(0);
+const progress = loadProgress(typeof localStorage !== 'undefined' ? localStorage : null);
+const level = selectLevel(0, progress);
 const testIds = ['parse-input', 'validate-maze', 'gate-binding', 'scoring'].slice(0, level.gateCount);
 const tests: TestAdapter[] = testIds.map((name, i) => ({
   name,
@@ -77,6 +79,8 @@ function checkWin() {
     won = true;
     timer.stop(performance.now());
     status.textContent = `You win! Score ${currentScore()}`;
+    const next = recordResult(progress, 0, currentScore(), true);
+    saveProgress(typeof localStorage !== 'undefined' ? localStorage : null, next);
   }
 }
 
