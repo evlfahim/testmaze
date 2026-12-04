@@ -2,22 +2,57 @@
 
 A browser maze where every corridor is a test: failing tests block the path, passing tests open it — so the maze is literally a live test suite.
 
-## Quick start
+![TestMaze desktop](docs/screenshots/desktop.png)
+
+![TestMaze mobile](docs/screenshots/mobile.png)
+
+## Why TestMaze?
+
+Generic mazes make movement the only mechanic; TestMaze makes your tests the gate.
+
+| Alternative | What it does | What TestMaze adds |
+| --- | --- | --- |
+| Generic mazes (Dobiasd/Maze, random-maze-generator) | Movement-only traversal | Corridors are bound to named tests — pass/fail opens or blocks the path |
+| Micromouse simulators (mackorone/mms) | Robot/algorithm focus | Tests are the gate that opens corridors, not just a simulation |
+| CodeMazeGuides-style runnable repos | Tests exist but aren't playable | Tests are playable: rerun the suite and watch walls open/close live |
+| Canvas-only generators | One-shot render | Persistent test state, scoring, levels, and a plugin boundary |
+
+## Features
+
+- Procedurally generated maze on canvas, with start/end and test-gate corridors
+- Each gate bound to a named test: failing = blocked wall, passing = open path
+- Live in-browser test runner: run/rerun tests and watch walls open/close in real time
+- Levels with increasing gate counts and seeded layouts for reproducibility
+- Score/timer plus a pass-rate HUD showing which tests are green
+- Keyboard and touch/click movement with smooth cell-to-cell animation
+- DOM-free core (`src/core`) for reuse
+- Plugin API: register custom tests, gates, themes, and levels from outside the UI
+- Accessible: ARIA labels, keyboard-only play, reduced-motion mode
+
+## Install & run
 
 ```bash
 npm install
 npm run dev      # start the dev server (Vite)
 npm run build    # type-check + production build
-npm test         # run the full Vitest suite
+npm run preview  # serve the production build
 ```
 
-Open the printed local URL (or `npm run preview` after a build) to play.
+Open the printed local URL to play.
+
+## Tests
+
+```bash
+npm test                              # full Vitest suite
+npx vitest run src/core/maze.test.ts  # single file
+npm run build                         # tsc --noEmit && vite build
+```
 
 ## How to play
 
 - Move with **arrow keys / WASD**, or **click/tap** a cell.
 - Corridors guarded by a **gate** are blocked while the bound test fails and open when it passes.
-- Press **run tests** (or rerun) to re-evaluate the suite and watch walls open/close live.
+- Press **Run tests** (or rerun) to re-evaluate the suite and watch walls open/close live.
 - Reach the end cell with an open path to win. Score, timer, pass-rate and level progress are shown in the HUD and persisted in `localStorage`.
 
 ## Controls & accessibility
@@ -32,14 +67,6 @@ Open the printed local URL (or `npm run preview` after a build) to play.
 - `src/ui/` — canvas renderer (`renderer.ts`), movement/animation (`movement.ts`), accessibility helpers (`a11y.ts`).
 - `src/plugin.ts` — plugin API (`createGame`).
 - `src/main.ts` — browser entry point.
-
-## Test commands
-
-```bash
-npm test                          # full suite
-npx vitest run src/core/maze.test.ts   # single file
-npm run build                     # tsc --noEmit && vite build
-```
 
 ## Plugin integration
 
@@ -86,7 +113,7 @@ Errors thrown by `run()` are treated as failures, never thrown.
 
 ## Levels & progress
 
-Built-in levels (`src/core/score.ts`) increase gate counts with seeded layouts. Progress (best scores, completion, unlocked levels) is stored via `src/core/levels.ts` using an injectable `StorageLike` (defaults to `localStorage`).
+Built-in levels increase gate counts with seeded layouts. Progress (best scores, completion, unlocked levels) is stored via `src/core/levels.ts` using an injectable `StorageLike` (defaults to `localStorage`).
 
 ## License
 
